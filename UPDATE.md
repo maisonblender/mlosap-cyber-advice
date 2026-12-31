@@ -2,7 +2,7 @@
 
 Source folder: `/workspace/mlosap-cyber-advice`
 Public site: https://maisonblender.github.io/mlosap-cyber-advice/
-Repo: https://github.com/maisonblender/mlosap-cyber-advice (branch `main`, GitHub Pages serves the `/site` folder)
+Repo: https://github.com/maisonblender/mlosap-cyber-advice (source on `main`; GitHub Pages serves the `gh-pages` branch)
 
 ## 1. Find new daily-advice posts by @mlosap
 
@@ -42,7 +42,7 @@ cd /workspace/mlosap-cyber-advice
 ./scripts/update.sh "Add Day 3"
 ```
 
-The script renders `site/` with `node scripts/build.mjs`, validates the data, commits, pushes to `main` (gh is logged in as `maisonblender`), and checks that the public URL returns 200 and contains the newest day.
+The script renders `site/` with `node scripts/build.mjs`, validates the data, commits and pushes the source to `main` (gh is logged in as `maisonblender`), publishes the contents of `site/` to the `gh-pages` branch, and checks that the public URL returns 200 and contains the newest day.
 
 To only render locally: `node scripts/build.mjs` (output in `site/`).
 

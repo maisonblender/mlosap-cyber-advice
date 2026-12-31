@@ -28,8 +28,20 @@ if git diff --cached --quiet; then
 else
   git commit -q -m "${1:-Update daily cybersecurity advice tracker}"
   git push -q origin HEAD:main
-  echo "Pushed to origin/main; GitHub Pages redeploys automatically (usually within 1 minute)."
+  echo "Pushed source to origin/main."
 fi
+
+# Publish the rendered site to the gh-pages branch (served by GitHub Pages).
+git fetch -q origin gh-pages 2>/dev/null || true
+tmp=$(mktemp -d)
+cp -R site/. "$tmp"/
+touch "$tmp/.nojekyll"
+git -C "$tmp" init -q -b gh-pages
+git -C "$tmp" add -A
+git -C "$tmp" -c user.name="maisonblender" -c user.email="maisonblender@users.noreply.github.com" commit -q -m "Publish site $(date -u +%Y-%m-%dT%H:%MZ)"
+git -C "$tmp" push -q --force "$(git remote get-url origin)" gh-pages:gh-pages
+rm -rf "$tmp"
+echo "Published site/ to gh-pages."
 
 URL="https://maisonblender.github.io/mlosap-cyber-advice/"
 for i in $(seq 1 12); do

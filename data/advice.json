@@ -1,0 +1,89 @@
+{
+  "site": {
+    "title": "Mike's Daily Cybersecurity Advice — Unofficial Tracker",
+    "source_handle": "mlosap",
+    "source_profile": "https://x.com/mlosap",
+    "series_announcement": "https://x.com/mlosap/status/2137968822795550999",
+    "series_length_days": 30,
+    "last_checked": "2026-12-31T05:35:00Z"
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-29",
+      "posted_at": "2026-12-29T17:49:46Z",
+      "topic": "Filter your DNS",
+      "post_url": "https://x.com/mlosap/status/2137969340271989192",
+      "summary": "Mike opened the series with one recommendation: filter your DNS. He names Cisco Umbrella / OpenDNS, NextDNS and Quad9, says it is easy to set up and \"disrupts SO much\", and calls it easily the best value for your buck. His suggested approach: buy the subscription, turn on the security features, and ingest the logs.",
+      "references": [
+        {
+          "label": "Cisco Umbrella",
+          "url": "https://umbrella.cisco.com/"
+        },
+        {
+          "label": "Cisco OpenDNS",
+          "url": "https://www.opendns.com/"
+        },
+        {
+          "label": "NextDNS",
+          "url": "https://nextdns.io/"
+        },
+        {
+          "label": "Quad9",
+          "url": "https://quad9.net/"
+        }
+      ],
+      "references_note": "Mike named these services in his post without linking them; the links point to each service's official site.",
+      "practice": [
+        "Pick a filtering DNS provider. Quad9 is free and blocks known-malicious domains; NextDNS and Cisco Umbrella / OpenDNS add configurable policies, per-device profiles and query logs (paid tiers for business use).",
+        "Start small: point one laptop or phone at the new resolver and browse normally for a day to see whether anything legitimate gets blocked.",
+        "Roll out to everyone. On a home or small-office router, change the DNS servers in the router's DHCP settings so every device on the network uses the filter. For laptops and phones that leave the office, configure the provider's client or profile (for example NextDNS or Umbrella roaming clients) or encrypted DNS (DoH/DoT) on the device.",
+        "Turn on the security features: malware, phishing and newly registered domain blocking, and consider blocking categories you don't need.",
+        "If the provider offers logs, enable them and review them weekly: look for repeated lookups to blocked domains, which can point to an infected device or unwanted software.",
+        "Write down the old DNS settings before you change anything, so you can roll back quickly if something breaks."
+      ],
+      "prompt": "I run a small business with about [NUMBER] devices (Windows/Mac laptops, phones, and a [ROUTER MODEL] router). Help me set up DNS filtering using [Quad9 / NextDNS / Cisco Umbrella]. Give me a step-by-step plan: which plan to choose, how to configure the router so all devices use it, how to cover devices outside the office, which security categories to enable, and how to review the logs weekly. Also list what could break and how to roll back."
+    },
+    {
+      "day": 2,
+      "date": "2026-12-30",
+      "posted_at": "2026-12-30T17:35:33Z",
+      "topic": "SPF / DKIM / DMARC",
+      "post_url": "https://x.com/mlosap/status/2138328150647943467",
+      "summary": "Mike says any domain that sends or receives email should have solid SPF, DKIM and DMARC DNS records, because this greatly limits attackers' ability to spoof your domain. SPF lists which servers may send mail for you; keep that list short, since each third-party sender widens your threat model and counts toward SPF's 10-DNS-lookup limit, and end the record with \"-all\". DKIM cryptographically signs outgoing mail; for Microsoft 365 or Google Workspace he points to their setup guides and suggests checking a test email's headers. DMARC ties SPF and DKIM to the visible From domain and sets the policy: none (monitor), quarantine (spam) or reject; the goal is p=reject and sp=reject. He recommends checking a domain on Hardenize, noting that \"green\" only means valid syntax, not a strong configuration. For building records he suggests the MXToolbox generators, and a careful rollout: start with p=none and ~all, review reports for about a week, then tighten to hard fail and reject. Added tip: check the records of companies you do business with and, if they fall short, encourage them to improve and offer help.",
+      "references": [
+        {
+          "label": "Microsoft 365: configure DKIM",
+          "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure"
+        },
+        {
+          "label": "Google Workspace: set up DKIM",
+          "url": "https://knowledge.workspace.google.com/admin/security/set-up-dkim"
+        },
+        {
+          "label": "Hardenize (domain check)",
+          "url": "https://www.hardenize.com"
+        },
+        {
+          "label": "MXToolbox SPF record generator",
+          "url": "https://mxtoolbox.com/SPFRecordGenerator.aspx"
+        },
+        {
+          "label": "MXToolbox DMARC check / generator",
+          "url": "https://mxtoolbox.com/dmarc.aspx"
+        }
+      ],
+      "practice": [
+        "Check your domain on Hardenize (or MXToolbox). Note whether SPF, DKIM and DMARC exist, and don't stop at \"green\": look at whether SPF ends in -all and DMARC is at p=reject with sp=reject.",
+        "List every service that sends email as your domain: your mail provider (Microsoft 365 / Google Workspace), newsletters, webshop, invoicing, CRM, website contact forms.",
+        "SPF: publish one single SPF TXT record that includes only those senders (several SPF records break SPF), stay under 10 DNS lookups, and start with ~all if you are not sure yet.",
+        "DKIM: enable signing in Microsoft 365 or Google Workspace using the linked guides, and do the same in each third-party sending service. Send a test email and check the headers for dkim=pass.",
+        "DMARC: publish a record such as v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com so you receive aggregate reports. Use a reporting service or parser to read the XML reports.",
+        "Review the reports for about a week. Fix any legitimate sender that fails SPF or DKIM alignment.",
+        "Tighten step by step: move SPF to -all, then DMARC to p=quarantine, then p=reject, and add sp=reject for subdomains. If you have subdomains that never send mail, they should be covered too.",
+        "Check the domains of key suppliers and partners the same way, and offer to help if their setup is weak."
+      ],
+      "prompt": "Here are the current DNS email records for my domain [DOMAIN]:\nSPF: [paste TXT record or 'none']\nDKIM: [paste selectors/records or 'unknown']\nDMARC: [paste TXT record or 'none']\n\nWe send email through: [Microsoft 365 / Google Workspace / newsletter tool / webshop / other].\nExplain in plain language what each record does and what is weak or missing. Then give me a safe rollout plan from monitoring (p=none, ~all) to enforcement (p=reject, sp=reject, -all), including the exact DNS records to add at each step and what to check in the DMARC reports before moving on."
+    }
+  ]
+}

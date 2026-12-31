@@ -26,7 +26,7 @@ git add -A
 if git diff --cached --quiet; then
   echo "Nothing changed; skipping commit and push."
 else
-  git commit -q -m "${1:-Update daily cybersecurity advice tracker}"
+  git -c user.name="maisonblender" -c user.email="maisonblender@users.noreply.github.com" commit -q -m "${1:-Update daily cybersecurity advice tracker}"
   git push -q origin HEAD:main
   echo "Pushed source to origin/main."
 fi

@@ -5,7 +5,7 @@
     "source_profile": "https://x.com/mlosap",
     "series_announcement": "https://x.com/mlosap/status/2137968822795550999",
     "series_length_days": 30,
-    "last_checked": "2026-12-31T05:35:00Z"
+    "last_checked": "2026-12-31T18:51:20Z"
   },
   "days": [
     {
@@ -84,6 +84,47 @@
         "Check the domains of key suppliers and partners the same way, and offer to help if their setup is weak."
       ],
       "prompt": "Here are the current DNS email records for my domain [DOMAIN]:\nSPF: [paste TXT record or 'none']\nDKIM: [paste selectors/records or 'unknown']\nDMARC: [paste TXT record or 'none']\n\nWe send email through: [Microsoft 365 / Google Workspace / newsletter tool / webshop / other].\nExplain in plain language what each record does and what is weak or missing. Then give me a safe rollout plan from monitoring (p=none, ~all) to enforcement (p=reject, sp=reject, -all), including the exact DNS records to add at each step and what to check in the DMARC reports before moving on."
+    },
+    {
+      "day": 3,
+      "date": "2026-12-31",
+      "posted_at": "2026-12-31T17:08:00Z",
+      "topic": "Web Ads",
+      "post_url": "https://x.com/mlosap/status/2138683603164995689",
+      "summary": "Mike's Day 3, posted as a two-part thread, argues that web ads are a security problem, not only an annoyance. Attackers buy ads on the same platforms legitimate companies use and push malware at the people they want to reach, a tactic called malvertising. His example is Binance: he says attackers drained about $6.3 billion on 29 October, and that the FBI attributes the theft to TraderTraitor, a North Korean group. Citing Binance's post-mortem, he says the campaign began in June, when a wallet DevOps engineer searched for a popular AI coding tool and installed a tampered Homebrew download; Reuters reported that the malicious version had been placed in an ad and appeared above the real result. Binance caught it and replaced the laptop, but the attacker had learned who worked on the wallet team and later came back through a fake job interview. He adds that ad targeting lets attackers reach specific groups, such as developers searching for developer tools, and that fake Homebrew ads have been documented repeatedly while Homebrew's maintainer has publicly asked Google to fix it for years. He says the risk is worse because Chrome is about 70% of browser usage worldwide (StatCounter, November 2026), Chrome ended Manifest V2, the extension system that full ad blockers such as uBlock Origin were built on, and Google Search has no ad-free option. He says he respects Google and is not an ad expert, but that Google is uniquely positioned to fix the problem or at least stop taking away people's ability to fix it themselves. In the second part he lists responses: press Google and other ad platforms to take responsibility and explain how they will eliminate this class of problem; short of that, let developers build real ad blockers for Chrome again; for individuals and network operators, use something like NextDNS on phones, computers and the network to block ads at the DNS layer, as in Day 1, with Pi-hole as a home-network option, Cloudflare WARP configurable for ad blocking, and the ad-blocking category that enterprise firewalls usually include; and switch browsers personally or across a company, noting that Island has a native ad blocker. He says these steps take more work than installing a Chrome extension, and that this is the point. His advice: ads can be very bad for cybersecurity reasons, so block them wherever you can, because if even a \"sophisticated tech dude\" can fall for a malicious ad and install malware, most people stand little chance.",
+      "references": [
+        {
+          "label": "Day 3, part 2 of 2 (what to do)",
+          "url": "https://x.com/mlosap/status/2138683603756396915"
+        },
+        {
+          "label": "Mike McQuaid on fake Homebrew ads",
+          "url": "https://x.com/MikeMcQuaid/status/2118047658308706804"
+        },
+        {
+          "label": "Mike McQuaid post quoted by Mike",
+          "url": "https://x.com/MikeMcQuaid/status/2025516082350727349"
+        },
+        {
+          "label": "Pi-hole",
+          "url": "https://pi-hole.net/"
+        },
+        {
+          "label": "NextDNS",
+          "url": "https://nextdns.io/"
+        }
+      ],
+      "references_note": "The original post is part 1 of 2; part 2 continues the same thread. Mike linked the two Mike McQuaid posts and Pi-hole. He named NextDNS without linking it; that link points to its official site.",
+      "practice": [
+        "Treat sponsored search results as untrusted, especially when downloading developer tools. Go to the vendor's official site or follow the package manager's own install instructions instead of clicking the top ad.",
+        "Block ads at the DNS layer, building on Day 1. NextDNS can run on a phone, a computer and the network, and can block ad domains as well as known-malicious ones.",
+        "On a home network, consider Pi-hole so devices on that network get ad blocking without configuring each one.",
+        "If you already use Cloudflare WARP, check whether it can be set to block ads.",
+        "If you manage an enterprise firewall, look for its built-in ad-blocking category and enable it for users who do not need ads.",
+        "If Chrome extensions are too limited after the end of Manifest V2, consider a browser with a native ad blocker, such as Island, for yourself or for company devices.",
+        "After changing DNS or browser settings, browse normally for a day and note anything legitimate that breaks, and keep the previous settings so you can roll back."
+      ],
+      "prompt": "I want to reduce the risk of malicious ads (malvertising) for [myself / a small business with about NUMBER devices]. We use [browsers], [Windows/Mac/phones], and [home router model / enterprise firewall model]. Help me make a practical plan to block ads: DNS-layer blocking with NextDNS or Pi-hole, any ad-blocking category on our firewall, and whether a browser with a native ad blocker makes sense. Include setup steps, how to test that legitimate sites still work, and how to roll back. Also give a short checklist for downloading software and developer tools without using sponsored search results."
     }
   ]
 }
